@@ -1,5 +1,3 @@
-
-
 const express = require("express");
 const cors = require("cors");
 
@@ -191,7 +189,7 @@ app.post("/api/irrigation", authDevice, async (req, res) => {
       durationSec < 0 ||
       liters < 0 ||
       !["Auto"].includes(trigger) ||
-      !["Completed", "Timeout"].includes(status)
+      !["Completed", "Timeout", "Stopped (night)"].includes(status)
     ) {
       return res.status(400).json({
         success: false,

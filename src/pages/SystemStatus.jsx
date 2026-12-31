@@ -1,4 +1,3 @@
-
 import React, { useEffect, useState } from "react";
 
 import {
@@ -76,7 +75,7 @@ function SystemStatus() {
       available:
         hasValue(sensors.temperature) &&
         hasValue(sensors.humidity),
-      pin: "GPIO 18",
+      pin: "GPIO 4",
       reading:
         hasValue(sensors.temperature) &&
         hasValue(sensors.humidity)
@@ -88,7 +87,7 @@ function SystemStatus() {
       subtitle: "Light detection",
       icon: Sun,
       available: hasValue(sensors.light),
-      pin: "GPIO 25",
+      pin: "GPIO 27",
       reading: hasValue(sensors.light)
         ? sensors.light
         : "--"
@@ -98,7 +97,7 @@ function SystemStatus() {
       subtitle: "Water consumption measurement",
       icon: Gauge,
       available: hasValue(sensors.totalLiters),
-      pin: "GPIO 27",
+      pin: "GPIO 25",
       reading: hasValue(sensors.totalLiters)
         ? `${sensors.totalLiters} L`
         : "--"
