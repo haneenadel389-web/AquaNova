@@ -1,6 +1,6 @@
 # AquaNova – Smart Irrigation Monitoring System
 
-An ESP32 waters the plant when the soil is dry, it is daytime and the cooldown has ended. Readings go to a Node.js backend, are stored in Firebase Realtime Database and are shown on a React dashboard.
+An ESP32 starts watering when soil moisture is below 30%, it is daytime and the 100 s cooldown has ended. It stops when moisture reaches 50%, at night, or after 60 s. Readings go to a Node.js backend, are stored in Firebase Realtime Database and are shown on a React dashboard.
 
 ![Block diagram](docs/block-diagram.png)
 
@@ -20,7 +20,7 @@ An ESP32 waters the plant when the soil is dry, it is daytime and the cooldown h
 5. No hardware? Run `node simulate-esp.js` inside `backend/`.
 
 ## Wiring (as in the code)
-DHT11 → 18, Soil → 34, LDR → 25, Relay → 26, Flow → 27, LCD SDA/SCL → 21/22
+DHT11 → 4, Soil → 34, LDR → 27, Relay → 26 (Active LOW), Flow → 25, LCD SDA/SCL → 21/22
 
 ## Team
 Menna Tarek Elfar, Nada Yousry Elalfy, Nourhan Mahmoud El Sherbiny, Haneen Adel Attia, Shahd Mohamed Hatab, Hager Mohamed El Azzazy.
