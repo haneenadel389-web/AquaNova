@@ -51,11 +51,9 @@ app.get("/firebase-test", async (req, res) => {
   }
 });
 
-// ---------- History settings ----------
-const READING_EVERY_MS = 60 * 1000; // قراءة واحدة في الـ history كل دقيقة
+const READING_EVERY_MS = 60 * 1000;
 let lastReadingAt = 0;
 
-// ---------- Device authentication ----------
 function authDevice(req, res, next) {
   const deviceSecret = process.env.DEVICE_SECRET;
   const receivedSecret = req.headers["x-device-secret"];
@@ -148,7 +146,6 @@ app.post("/api/sensors", async (req, res) => {
       }
     });
 
-    // سجل القراءات للجرافات (مرة كل دقيقة)
     const nowMs = Date.now();
 
     if (nowMs - lastReadingAt >= READING_EVERY_MS) {
@@ -178,7 +175,6 @@ app.post("/api/sensors", async (req, res) => {
   }
 });
 
-// ESP32 بيبعت هنا بعد كل ريّة
 app.post("/api/irrigation", authDevice, async (req, res) => {
   try {
     const { durationSec, liters, trigger, status } = req.body;
