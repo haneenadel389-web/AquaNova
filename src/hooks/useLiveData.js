@@ -7,9 +7,6 @@ import {
 } from "firebase/database";
 import { database } from "../firebase";
 
-// بيسمع على sensors / pump / device بس (مش الـ root)
-// عشان مانحملش الـ history كله مع كل تحديث.
-// بيرجّع data = null لحد ما التلات nodes يوصلوا.
 export default function useLiveData() {
   const [data, setData] = useState({
     sensors: null,
@@ -31,8 +28,6 @@ export default function useLiveData() {
       )
     );
 
-    // بنحدّث الوقت كل 5 ثواني عشان حالة Online/Offline تتغير
-    // حتى لو الـ ESP وقف ومفيش داتا جديدة وصلت
     const timer = setInterval(() => setNow(Date.now()), 5000);
 
     return () => {
@@ -47,8 +42,6 @@ export default function useLiveData() {
   return { data: ready ? data : null, connectionError, now };
 }
 
-// آخر n عنصر من node فيها push keys (readings / irrigationLog)
-// بيرجّع null أثناء التحميل، وبعدها array مرتبة من الأقدم للأحدث.
 export function useHistory(path, limit = 60) {
   const [items, setItems] = useState(null);
 
