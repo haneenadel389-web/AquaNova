@@ -6,19 +6,16 @@ export function startOfToday() {
   return d.getTime();
 }
 
-// مجموع اللترات من وقت معين لحد دلوقتي
 export function sumSince(log, since) {
   return (log || [])
     .filter((e) => e.ts >= since)
     .reduce((sum, e) => sum + (Number(e.liters) || 0), 0);
 }
 
-// عدد مرات الري من وقت معين
 export function countSince(log, since) {
   return (log || []).filter((e) => e.ts >= since).length;
 }
 
-// لترات كل يوم في آخر n يوم (للجرافات)
 export function dailyLiters(log, days = 7) {
   const today = startOfToday();
   const out = [];
